@@ -6,20 +6,40 @@
              xmlns:local="clr-namespace:NetworkClientWpfCore.View"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <Border CornerRadius="10">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,2">
-                    <GradientStop Color="#ffc533" Offset="0.0"/>
-                    <GradientStop Color="#ffd56b" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-        </Border>
-        <TextBlock Text="Home"
-                  Foreground="White"
-                  Margin="10 10 0 0"
-                  FontSize="22">
+    <Grid Background="#2d2b38">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Welcome to Network Client Core"
+                       Foreground="White"
+                       FontSize="28"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+            
+            <TextBlock Text="Select a tool from the menu to get started."
+                       Foreground="Gray"
+                       FontSize="14"
+                       HorizontalAlignment="Center"/>
 
-        </TextBlock>
+            <Border Margin="0,40,0,0" 
+                    Background="#444" 
+                    Padding="15"
+                    HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="UDP" Foreground="Orange" FontSize="16" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Client &amp; Server" Foreground="Gray" FontSize="11" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <Border Width="1" Background="Gray" Margin="15,0"/>
+                    <StackPanel Margin="10">
+                        <TextBlock Text="TCP" Foreground="Blue" FontSize="16" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Client &amp; Server" Foreground="Gray" FontSize="11" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <Border Width="1" Background="Gray" Margin="15,0"/>
+                    <StackPanel Margin="10">
+                        <TextBlock Text="HTTP" Foreground="Green" FontSize="16" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Server (WIP)" Foreground="Gray" FontSize="11" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </Grid>
 </UserControl>

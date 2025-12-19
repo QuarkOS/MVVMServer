@@ -6,101 +6,104 @@
         xmlns:local="clr-namespace:NetworkClientWpfCore"
         xmlns:vm="clr-namespace:NetworkClientWpfCore.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Network Client Core" Height="600" Width="950"
+        WindowStartupLocation="CenterScreen">
+    
     <Window.DataContext>
         <vm:MainViewModel />
     </Window.DataContext>
 
-    <Border CornerRadius="10"
-            Background="#272537">
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition />
-            </Grid.ColumnDefinitions>
+    <Grid Background="#1e1c26">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="75"/>
-                <RowDefinition />
-            </Grid.RowDefinitions>
+        <Border Grid.Column="0" Background="#272537">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-            <TextBlock Text="HTL Saalfelden"
-                           VerticalAlignment="Center"
-                           HorizontalAlignment="Left"
-                           Foreground="OrangeRed"
-                           FontSize="18"
-                           Margin="20 0 0 0"/>
+                <StackPanel Grid.Row="0" Margin="15,25,15,25">
+                    <TextBlock Text="C# NET" 
+                               Foreground="White" 
+                               FontSize="20"/>
+                    <TextBlock Text="Client Core" 
+                               Foreground="Gray" 
+                               FontSize="14" 
+                               Margin="0,5,0,0"/>
+                </StackPanel>
 
-            <StackPanel Grid.Row="1">
-                <RadioButton Content="Home"
-                                 Height="50"
-                                 Foreground="White"
-                                 FontSize="14"
+                <StackPanel Grid.Row="1">
+                    <RadioButton Content="Home"
                                  Style="{StaticResource MenuButtonTheme}"
                                  IsChecked="True"
+                                 Height="45"
                                  Command="{Binding HomeViewCommand}"/>
 
-                <RadioButton Content="TCP Client"
-                                 Height="50"
-                                 Foreground="White"
-                                 FontSize="14"
-                                 Style="{StaticResource MenuButtonTheme}"
-                                 IsChecked="False"
-                                 Command="{Binding TcpClientViewCommand}"/>
+                    <TextBlock Text="PROTOCOLS" 
+                               Foreground="Gray" 
+                               FontSize="11"
+                               Margin="20,15,0,8"/>
 
-                <RadioButton Content="TCP Server"
-                                 Height="50"
-                                 Foreground="White"
-                                 FontSize="14"
+                    <RadioButton Content="UDP Client"
                                  Style="{StaticResource MenuButtonTheme}"
-                                 IsChecked="False"
-                                 Command="{Binding TcpServerViewCommand}"/>
-
-                <RadioButton Content="UDP Client"
-                                 Height="50"
-                                 Foreground="White"
-                                 FontSize="14"
-                                 Style="{StaticResource MenuButtonTheme}"
-                                 IsChecked="False"
+                                 Height="45"
                                  Command="{Binding UdpClientViewCommand}"/>
 
-                <RadioButton Content="UDP Server"
-                                 Height="50"
-                                 Foreground="White"
-                                 FontSize="14"
+                    <RadioButton Content="UDP Server"
                                  Style="{StaticResource MenuButtonTheme}"
-                                 IsChecked="False"
+                                 Height="45"
                                  Command="{Binding UdpServerViewCommand}"/>
 
-                <RadioButton Content="HTTP Server"
-                                 Height="50"
-                                 Foreground="White"
-                                 FontSize="14"
+                    <RadioButton Content="TCP Client"
                                  Style="{StaticResource MenuButtonTheme}"
-                                 IsChecked="False"
+                                 Height="45"
+                                 Command="{Binding TcpClientViewCommand}"/>
+
+                    <RadioButton Content="TCP Server"
+                                 Style="{StaticResource MenuButtonTheme}"
+                                 Height="45"
+                                 Command="{Binding TcpServerViewCommand}"/>
+                    
+                    <RadioButton Content="HTTP Server"
+                                 Style="{StaticResource MenuButtonTheme}"
+                                 Height="45"
                                  Command="{Binding HttpServerViewCommand}"/>
-            </StackPanel>
+                </StackPanel>
 
-            <ContentControl Grid.Row="1"
-                                Grid.Column="1"
-                                Margin="10"
-                                Content="{Binding CurrentView}">
+                <StackPanel Grid.Row="2" Margin="15">
+                    <TextBlock Text="v1.0.0" Foreground="Gray" FontSize="11" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
 
-            </ContentControl>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-            <DockPanel Grid.Row="0"
-                        Grid.Column="1">
-                <Button
-                        HorizontalAlignment="Right"
-                        Margin="10 20 10 20"
+            <Grid Grid.Row="0">
+                <Button HorizontalAlignment="Right"
+                        VerticalAlignment="Center" 
+                        Margin="0,0,15,0"
                         Command="{Binding CloseAppCommand}"
-                        Background="Transparent">
-                    <Button.Content>
-                        <Image Source="Assets/close.png">
-                        </Image>
-                    </Button.Content>
-                </Button>
-            </DockPanel>
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Content="X"
+                        Foreground="White"
+                        FontSize="14"/>
+            </Grid>
+
+            <Border Grid.Row="1" 
+                    Background="#2d2b38" 
+                    Margin="0,0,0,0">
+                <ContentControl Content="{Binding CurrentView}" Margin="0"/>
+            </Border>
         </Grid>
-    </Border>
+    </Grid>
 </Window>

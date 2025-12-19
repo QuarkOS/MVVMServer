@@ -6,43 +6,57 @@
              xmlns:local="clr-namespace:NetworkClientWpfCore.View"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <Border CornerRadius="10">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,2">
-                    <GradientStop Color="#2bff82" Offset="0.0"/>
-                    <GradientStop Color="#52ff99" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="UDP Client" 
+                   Foreground="White" 
+                   FontSize="20"
+                   Margin="0,0,0,15"/>
+
+        <Border Grid.Row="1" Background="#444" Padding="10" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,15,0">
+                    <TextBlock Text="Target Address (IP:Port)" Foreground="Gray" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding ReceiverAddress, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="220" Height="25" Padding="3"/>
+                </StackPanel>
+            </StackPanel>
         </Border>
-        <StackPanel>
-            <TextBlock Text="UDP Client"
-                   Foreground="White"
-                   Margin="10 10 0 0"
-                   FontSize="22">
 
-            </TextBlock>
+        <Border Grid.Row="2" Background="#444" Padding="10" Margin="0,0,0,15">
             <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="300" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock FontSize="22" Text="IP-Adress/Portnummer:" VerticalAlignment="Center"/>
-                <TextBox Grid.Column="2" Margin="5" Text="{Binding ReceiverAddress}"/>
-
-                <TextBlock Grid.Row="2" FontSize="22" Text="Message:" VerticalAlignment="Center"/>
-
-                <StackPanel Grid.Row="2" Grid.Column="2"  Orientation="Horizontal">
-                    <TextBox Margin="5" Width="200" HorizontalAlignment="Left" Text="{Binding Message}"/>
-                    <Button Content="Send Message" Margin="5" Command="{Binding SendMessageCommand}"/>
+                
+                <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                    <TextBlock Text="Message" Foreground="Gray" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" 
+                             Height="25" Padding="3"/>
                 </StackPanel>
 
+                <Button Grid.Column="1" 
+                        Command="{Binding SendMessageCommand}" 
+                        Content="Send UDP"
+                        Background="Orange"
+                        Foreground="White"
+                        Width="90" Height="25" VerticalAlignment="Bottom"/>
             </Grid>
-        </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="3">
+           <TextBlock Text="UDP Client sends 'fire and forget' packets." 
+                      Foreground="Gray" 
+                      HorizontalAlignment="Center" 
+                      VerticalAlignment="Top"
+                      Margin="0,15,0,0"/>
+        </Grid>
     </Grid>
 </UserControl>

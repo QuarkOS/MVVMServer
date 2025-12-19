@@ -1,66 +1,42 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System.Windows;
+using RelayCommand = CommunityToolkit.Mvvm.Input.RelayCommand;
 
 namespace NetworkClientWpfCore.ViewModel
 {
-    public class MainViewModel : ObserveableObject
+    public partial class MainViewModel : ObservableObject
     {
-        public HomeViewModel HomeVM { get; private set; }
-
-        public UdpClientViewModel UdpClientVM { get; private set; }
-        public UdpServerViewModel UdpServerVM { get; private set; }
-
-        public RelayCommand HomeViewCommand { get; set; }
-
-        public RelayCommand UdpClientViewCommand { get; set; }
-        public RelayCommand UdpServerViewCommand { get; set; }
-
-        public RelayCommand CloseAppCommand { get; set; }
- 
-
+        [ObservableProperty]
         private object _currentView;
 
-        public object CurrentView
-        {
-            get { return _currentView; }
-            set
-            {
-                _currentView = value;
-                OnPropertyChanged();
-            }
-        }
+        public HomeViewModel HomeVM { get; } = new();
+        public UdpClientViewModel UdpClientVM { get; } = new();
+        public UdpServerViewModel UdpServerVM { get; } = new();
+        public TcpClientViewModel TcpClientVM { get; } = new();
+        public TcpServerViewModel TcpServerVM { get; } = new();
+        public HttpServerViewModel HttpServerVM { get; } = new();
+
+        public IRelayCommand HomeViewCommand { get; }
+        public IRelayCommand UdpClientViewCommand { get; }
+        public IRelayCommand UdpServerViewCommand { get; }
+        public IRelayCommand TcpClientViewCommand { get; }
+        public IRelayCommand TcpServerViewCommand { get; }
+        public IRelayCommand HttpServerViewCommand { get; }
+        public IRelayCommand CloseAppCommand { get; }
+
         public MainViewModel()
         {
-            HomeVM = new HomeViewModel();
-            UdpClientVM = new UdpClientViewModel();
-            UdpServerVM = new UdpServerViewModel();
-
             CurrentView = HomeVM;
 
-            HomeViewCommand = new RelayCommand(o =>
-            {
-                CurrentView = HomeVM;
-            });
-
-            UdpClientViewCommand = new RelayCommand(o =>
-            {
-                CurrentView = UdpClientVM;
-            });
-
-            UdpServerViewCommand = new RelayCommand(o =>
-            {
-                CurrentView = UdpServerVM;
-            });
-
-
-            CloseAppCommand = new RelayCommand(o =>
-            {
-                Application.Current.Shutdown();
-            });
+            HomeViewCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => CurrentView = HomeVM);
+            UdpClientViewCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => CurrentView = UdpClientVM);
+            UdpServerViewCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => CurrentView = UdpServerVM);
+            TcpClientViewCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => CurrentView = TcpClientVM);
+            TcpServerViewCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => CurrentView = TcpServerVM);
+            HttpServerViewCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => CurrentView = HttpServerVM);
+            
+            CloseAppCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => Application.Current.Shutdown());
         }
     }
 }
